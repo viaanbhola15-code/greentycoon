@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 GREEN TYCOON - Save The Planet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: rise 8s infinite;
+            opacity: 0;
+        }
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        /* Neon */
+        .neon { color: #00ff88; text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88, 0 0 20px #00ff88; }
+        .neon-blue { color: #00d4ff; text-shadow: 0 0 10px #00d4ff; }
+        .neon-red { color: #ff4757; text-shadow: 0 0 10px #ff4757; }
+        .neon-gold { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+
+        button { cursor: pointer; transition: all 0.3s ease; }
+        button:hover { transform: scale(1.05); }
+
+        /* ===== INTRO ===== */
+        .intro {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 100%);
+            padding: 20px;
+        }
+        .intro.hide { display: none; }
+
+        .intro .earth {
+            font-size: 130px;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        .intro h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin: 20px 0 10px;
+        }
+        .intro .tagline {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-fact {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 15px;
+            padding: 20px 30px;
+            max-width: 500px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .intro-fact .label {
+            color: #00ff88;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .intro-fact p {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 2s infinite;
+        }
+        @keyframes shine { to { left: 100%; } }
+
+        /* ===== TUTORIAL ===== */
+        .tutorial {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .tutorial.show { display: flex; }
+
+        .tut-box {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border: 2px solid #00ff88;
+            border-radius: 25px;
+            padding: 35px;
+            max-width: 600px;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+        }
+
+        .tut-step { display: none; animation: fadeSlide 0.4s ease; }
+        .tut-step.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+        .tut-step h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .tut-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .tut-grid.single { grid-template-columns: 1fr; }
+
+        .tut-card {
+            display: flex;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            align-items: center;
+        }
+        .tut-card .icon { font-size: 2rem; }
+        .tut-card h4 { color: #00ff88; font-size: 0.9rem; margin-bottom: 3px; }
+        .tut-card p { color: #666; font-size: 0.8rem; }
+
+        .fact-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 255, 136, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .fact-box .fact-label {
+            color: #00d4ff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .fact-box p {
+            color: #aaa;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .tut-nav { display: flex; gap: 15px; justify-content: center; margin-top: 25px; }
+        .tut-btn { padding: 12px 30px; border-radius: 25px; font-weight: 700; border: none; }
+        .tut-btn.next { background: #00ff88; color: #000; }
+        .tut-btn.skip { background: transparent; color: #444; border: 2px solid #333; }
+
+        .progress-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .pdot { width: 10px; height: 10px; border-radius: 50%; background: #222; transition: all 0.3s; }
+        .pdot.active { background: #00ff88; width: 30px; border-radius: 5px; }
+
+        /* ===== GAME ===== */
+        .game {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        .game.show { display: block; animation: fadeSlide 0.6s ease; }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; }
+        .header-right { display: flex; gap: 10px; align-items: center; }
+        .pill {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .pill.year { border-color: #00ff88; color: #00ff88; }
+        .pill.streak { border-color: #ffd700; color: #ffd700; }
+        .help-btn {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; font-size: 1rem;
+        }
+
+        /* Tip Banner */
+        .tip-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(168, 85, 247, 0.15));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .tip-banner .bulb { font-size: 1.5rem; }
+        .tip-banner .tip-text { flex: 1; }
+        .tip-banner .tip-label { color: #00d4ff; font-size: 0.7rem; font-weight: 700; }
+        .tip-banner p { color: #aaa; font-size: 0.85rem; }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .stat-box {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+            border-radius: 15px;
+            padding: 15px 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--color), transparent);
+        }
+        .stat-box .icon { font-size: 1.5rem; }
+        .stat-box .value { font-size: 1.3rem; font-weight: 900; font-family: 'Orbitron', sans-serif; }
+        .stat-box .label { font-size: 0.65rem; color: #555; text-transform: uppercase; }
+
+        .stat-box.money { --color: #ffd700; }
+        .stat-box.money .value { color: #ffd700; }
+        .stat-box.eco { --color: #00ff88; }
+        .stat-box.eco .value { color: #00ff88; }
+        .stat-box.pop { --color: #00d4ff; }
+        .stat-box.pop .value { color: #00d4ff; }
+        .stat-box.rep { --color: #a855f7; }
+        .stat-box.rep .value { color: #a855f7; }
+
+        .stat-box.danger { animation: shake 0.5s infinite; }
+        .stat-box.danger .value { color: #ff4757 !important; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+        /* Eco Bar */
+        .eco-section {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .eco-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.8rem; }
+        .eco-header span { color: #666; }
+        .eco-header .val { color: #00ff88; font-weight: 700; }
+        .eco-bar { height: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .eco-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4757, #ffd700, #00ff88);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .eco-fact {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.75rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .eco-fact .fact-icon { color: #00d4ff; }
+
+        /* City */
+        .city-section {
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        .city-header {
+            background: rgba(0,0,0,0.6);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .city-header h3 { font-size: 0.85rem; color: #888; }
+        .weather { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #666; }
+
+        .city {
+            background: linear-gradient(180deg, #4a90a4 0%, #87CEEB 20%, #98FB98 50%, #228B22 100%);
+            padding: 15px;
+        }
+        .city.polluted { background: linear-gradient(180deg, #5a5a5a 0%, #7a7a7a 20%, #909070 50%, #505030 100%); }
+        .city.clean { background: linear-gradient(180deg, #40c0ff 0%, #60e0ff 20%, #70ff90 50%, #30a030 100%); }
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .tile {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.35);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            border: 2px dashed rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+        }
+        .tile:hover { transform: scale(1.1) rotate(5deg); background: rgba(255,255,255,0.5); }
+        .tile.built {
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: buildPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes buildPop { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+        .tile.factory { background: linear-gradient(145deg, #4a4a4a, #2a2a2a); }
+        .tile.solar { background: linear-gradient(145deg, #ffd700, #ff9500); }
+        .tile.wind { background: linear-gradient(145deg, #e0f0ff, #a0d0ff); }
+        .tile.forest { background: linear-gradient(145deg, #228B22, #006400); }
+        .tile.ocean { background: linear-gradient(145deg, #0077be, #004080); }
+        .tile.recycle { background: linear-gradient(145deg, #00cc66, #008844); }
+
+        /* Build Section */
+        .build-section {
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .build-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .build-header h3 { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; }
+        .slots-info { font-size: 0.75rem; color: #555; }
+
+        .build-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .build-card {
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        .build-card:hover:not(:disabled) {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            transform: translateY(-3px);
+        }
+        .build-card:disabled { opacity: 0.3; cursor: not-allowed; }
+        .build-card .b-icon { font-size: 2rem; margin-bottom: 8px; }
+        .build-card h4 { font-size: 0.85rem; margin-bottom: 3px; }
+        .build-card .cost { color: #ffd700; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
+        .build-card .effects { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+        .build-card .eff { font-size: 0.7rem; padding: 3px 8px; border-radius: 8px; }
+        .build-card .eff.good { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+        .build-card .eff.bad { background: rgba(255, 71, 87, 0.2); color: #ff4757; }
+        .build-card .info { font-size: 0.65rem; color: #555; font-style: italic; }
+
+        /* Combo */
+        .combo-banner {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+            animation: comboPulse 1s ease infinite;
+            display: none;
+        }
+        .combo-banner.show { display: block; }
+        @keyframes comboPulse { 0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); } 50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); } }
+        .combo-banner h4 { color: #ffd700; font-family: 'Orbitron', sans-serif; margin-bottom: 5px; }
+        .combo-banner p { color: #ccc; font-size: 0.85rem; }
+
+        /* Action Button */
+        .action-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border: none;
+            border-radius: 15px;
+            color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2.5s infinite;
+        }
+
+        /* Achievements */
+        .achievements { position: fixed; top: 20px; right: 20px; z-index: 50; }
+        .achievement {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: achieveSlide 0.5s ease, achieveFade 3s ease 2s forwards;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            margin-bottom: 10px;
+        }
+        @keyframes achieveSlide { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes achieveFade { to { opacity: 0; transform: translateY(-20px); } }
+        .achievement .a-icon { font-size: 2rem; }
+        .achievement h4 { color: #ffd700; font-size: 0.85rem; }
+        .achievement p { color: #888; font-size: 0.75rem; }
+
+        /* Event Popup */
+        .event-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+        .event-overlay.show { display: flex; }
+
+        .event-card {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 480px;
+            text-align: center;
+        }
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .event-card.disaster { border: 3px solid #ff4757; }
+        .event-card.warning { border: 3px solid #ffd700; }
+        .event-card.good { border: 3px solid #00ff88; }
+
+        .event-card .e-icon { font-size: 5rem; margin-bottom: 15px; animation: eventBounce 0.6s ease; }
+        @keyframes eventBounce { 0% { transform: scale(0); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+        .event-card h2 { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; margin-bottom: 12px; }
+        .event-card.disaster h2 { color: #ff4757; }
+        .event-card.warning h2 { color: #ffd700; }
+        .event-card.good h2 { color: #00ff88; }
+
+        .event-card .e-desc { color: #888; margin-bottom: 15px; line-height: 1.5; }
+
+        .event-fact {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        .event-fact .ef-label { color: #00d4ff; font-size: 0.7rem; font-weight: 700; margin-bottom: 5px; }
+        .event-fact p { color: #aaa; font-size: 0.8rem; line-height: 1.4; }
+
+        .event-effects { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .e-pill { padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; }
+        .e-pill.bad { background: rgba(255, 71, 87, 0.2); color: #ff4757; }
+        .e-pill.good { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+
+        .event-card button {
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            border: none;
+            font-size: 0.95rem;
+        }
+        .event-card.disaster button { background: #ff4757; color: #fff; }
+        .event-card.warning button { background: #ffd700; color: #000; }
+        .event-card.good button { background: #00ff88; color: #000; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            opacity: 0;
+            z-index: 100;
+            border-left: 4px solid #00ff88;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        .toast .t-icon { font-size: 1.3rem; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+        }
+        .modal.show { display: flex; }
+
+        .modal-box {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border: 3px solid #00ff88;
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            max-width: 450px;
+        }
+        .modal-box.lose { border-color: #ff4757; }
+
+        .modal-box h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; margin-bottom: 10px; }
+        .modal-box .final-score {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            margin: 25px 0;
+        }
+        .modal-box p { color: #888; margin-bottom: 15px; }
+        
+        .modal-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .modal-stat {
+            text-align: center;
+        }
+        .modal-stat .ms-icon { font-size: 1.5rem; }
+        .modal-stat .ms-val { font-weight: 700; font-size: 1.1rem; }
+        .modal-stat .ms-label { font-size: 0.7rem; color: #555; }
+
+        .modal-box button {
+            background: #00ff88;
+            color: #000;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 25px;
+        }
+        .modal-box.lose button { background: #ff4757; color: #fff; }
+
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .build-grid { grid-template-columns: repeat(2, 1fr); }
+            .city-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- INTRO -->
+    <div class="intro" id="intro">
+        <div class="earth">🌍</div>
+        <h1 class="neon">GREEN TYCOON</h1>
+        <p class="tagline">Build. Balance. Save The Planet.</p>
+        
+        <div class="intro-fact">
+            <div class="label">🌡️ DID YOU KNOW?</div>
+            <p id="introFact">Earth's temperature has risen 1.1°C since 1880. If we reach +2°C, extreme weather events will double.</p>
+        </div>
+        
+        <button class="play-btn" onclick="showTutorial()">▶ START MISSION</button>
+    </div>
+
+    <!-- TUTORIAL -->
+    <div class="tutorial" id="tutorial">
+        <div class="tut-box">
+            <div class="tut-step active" data-step="1">
+                <h2 class="neon">🎯 YOUR MISSION</h2>
+                <div class="tut-grid">
+                    <div class="tut-card">
+                        <div class="icon">🌿</div>
+                        <div>
+                            <h4>Protect Eco Score</h4>
+                            <p>Keep above 0 to save Earth!</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">💰</div>
+                        <div>
+                            <h4>Manage Budget</h4>
+                            <p>Build smart to earn income</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">⭐</div>
+                        <div>
+                            <h4>Build Reputation</h4>
+                            <p>Green = more rewards!</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">🏆</div>
+                        <div>
+                            <h4>Survive to 2050</h4>
+                            <p>25 years of leadership</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-label">🌍 REAL WORLD FACT</div>
+                    <p>The Paris Agreement aims to limit warming to 1.5°C. Over 190 countries signed it!</p>
+                </div>
+            </div>
+
+            <div class="tut-step" data-step="2">
+                <h2 class="neon-blue">🏗️ BUILDINGS</h2>
+                <div class="tut-grid">
+                    <div class="tut-card">
+                        <div class="icon">🏭</div>
+                        <div>
+                            <h4>Factory</h4>
+                            <p>High income, but pollutes</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">☀️</div>
+                        <div>
+                            <h4>Solar Farm</h4>
+                            <p>Clean energy from sun</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">💨</div>
+                        <div>
+                            <h4>Wind Turbine</h4>
+                            <p>Eco boost + reputation</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">🌲</div>
+                        <div>
+                            <h4>Forest</h4>
+                            <p>Maximum CO₂ absorption</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">🌊</div>
+                        <div>
+                            <h4>Ocean Cleanup</h4>
+                            <p>Eco + tourism money</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">♻️</div>
+                        <div>
+                            <h4>Recycling</h4>
+                            <p>Balanced eco + income</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-label">⚡ ENERGY FACT</div>
+                    <p>Solar power is now the cheapest form of electricity in history! Costs dropped 89% since 2010.</p>
+                </div>
+            </div>
+
+            <div class="tut-step" data-step="3">
+                <h2 class="neon-red">⚠️ EVENTS & COMBOS</h2>
+                <div class="tut-grid single">
+                    <div class="tut-card">
+                        <div class="icon">🔥🌊🌪️</div>
+                        <div>
+                            <h4>Natural Disasters</h4>
+                            <p>Low eco = more disasters! Wildfires, floods, hurricanes</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">📈💸🕵️</div>
+                        <div>
+                            <h4>Economic Events</h4>
+                            <p>Inflation, recession, corruption can strike anytime</p>
+                        </div>
+                    </div>
+                    <div class="tut-card">
+                        <div class="icon">🎁⭐🦋</div>
+                        <div>
+                            <h4>Rewards & Combos</h4>
+                            <p>High eco = grants, tourism! Build combos for bonuses!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-label">📊 CLIMATE FACT</div>
+                    <p>Natural disasters have increased 5x since 1970. Climate change makes extreme weather more frequent!</p>
+                </div>
+            </div>
+
+            <div class="tut-nav">
+                <button class="tut-btn skip" onclick="startGame()">SKIP</button>
+                <button class="tut-btn next" id="nextBtn" onclick="nextTutStep()">NEXT →</button>
+            </div>
+            <div class="progress-dots">
+                <div class="pdot active" data-dot="1"></div>
+                <div class="pdot" data-dot="2"></div>
+                <div class="pdot" data-dot="3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <div class="game" id="game">
+        <div class="header">
+            <div class="logo neon">🌍 GREEN TYCOON</div>
+            <div class="header-right">
+                <div class="pill year">📅 <span id="year">2025</span></div>
+                <div class="pill streak" id="streakPill" style="display:none">🔥 <span id="streak">0</span></div>
+                <button class="help-btn" onclick="showTutorial()">?</button>
+            </div>
+        </div>
+
+        <div class="tip-banner" id="tipBanner">
+            <div class="bulb">💡</div>
+            <div class="tip-text">
+                <div class="tip-label">TIP</div>
+                <p id="tipText">Build forests to absorb CO₂ - one tree absorbs 22kg of CO₂ per year!</p>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box money">
+                <div class="icon">💰</div>
+                <div class="value">$<span id="money">5000</span></div>
+                <div class="label">Budget</div>
+            </div>
+            <div class="stat-box eco" id="ecoBox">
+                <div class="icon">🌿</div>
+                <div class="value"><span id="eco">50</span></div>
+                <div class="label">Eco Score</div>
+            </div>
+            <div class="stat-box pop">
+                <div class="icon">🏠</div>
+                <div class="value"><span id="buildings">0</span></div>
+                <div class="label">Buildings</div>
+            </div>
+            <div class="stat-box rep">
+                <div class="icon">⭐</div>
+                <div class="value"><span id="rep">50</span></div>
+                <div class="label">Reputation</div>
+            </div>
+        </div>
+
+        <div class="eco-section">
+            <div class="eco-header">
+                <span>🌍 Planet Health</span>
+                <span class="val"><span id="ecoBar2">50</span>%</span>
+            </div>
+            <div class="eco-bar">
+                <div class="eco-fill" id="ecoFill" style="width: 50%"></div>
+            </div>
+            <div class="eco-fact">
+                <span class="fact-icon">ℹ️</span>
+                <span id="ecoFact">Current global temperature: +1.1°C above pre-industrial levels</span>
+            </div>
+        </div>
+
+        <div class="combo-banner" id="comboBanner">
+            <h4>🎉 COMBO BONUS!</h4>
+            <p id="comboText">Green Streak x3 - Extra +$500!</p>
+        </div>
+
+        <div class="city-section">
+            <div class="city-header">
+                <h3>🏙️ YOUR CITY</h3>
+                <div class="weather">
+                    <span id="weatherIcon">☀️</span>
+                    <span id="weatherText">Sunny</span>
+                </div>
+            </div>
+            <div class="city" id="cityBg">
+                <div class="city-grid" id="grid"></div>
+            </div>
+        </div>
+
+        <div class="build-section">
+            <div class="build-header">
+                <h3 class="neon">🛠️ BUILD</h3>
+                <div class="slots-info"><span id="slots">15</span> slots left</div>
+            </div>
+            <div class="build-grid">
+                <button class="build-card" id="btn-factory" onclick="build('factory')">
+                    <div class="b-icon">🏭</div>
+                    <h4>Factory</h4>
+                    <div class="cost">$1,000</div>
+                    <div class="effects">
+                        <span class="eff good">+$500</span>
+                        <span class="eff bad">-15 eco</span>
+                    </div>
+                    <div class="info">Emits 500 tons CO₂/year</div>
+                </button>
+                <button class="build-card" id="btn-solar" onclick="build('solar')">
+                    <div class="b-icon">☀️</div>
+                    <h4>Solar</h4>
+                    <div class="cost">$2,000</div>
+                    <div class="effects">
+                        <span class="eff good">+12 eco</span>
+                        <span class="eff good">+5 rep</span>
+                    </div>
+                    <div class="info">Powers 200 homes!</div>
+                </button>
+                <button class="build-card" id="btn-wind" onclick="build('wind')">
+                    <div class="b-icon">💨</div>
+                    <h4>Wind</h4>
+                    <div class="cost">$1,800</div>
+                    <div class="effects">
+                        <span class="eff good">+10 eco</span>
+                        <span class="eff good">+8 rep</span>
+                    </div>
+                    <div class="info">One turbine = 1,500 homes</div>
+                </button>
+                <button class="build-card" id="btn-forest" onclick="build('forest')">
+                    <div class="b-icon">🌲</div>
+                    <h4>Forest</h4>
+                    <div class="cost">$1,500</div>
+                    <div class="effects">
+                        <span class="eff good">+20 eco</span>
+                    </div>
+                    <div class="info">1 acre = 2.5 tons CO₂/year</div>
+                </button>
+                <button class="build-card" id="btn-ocean" onclick="build('ocean')">
+                    <div class="b-icon">🌊</div>
+                    <h4>Ocean</h4>
+                    <div class="cost">$2,200</div>
+                    <div class="effects">
+                        <span class="eff good">+15 eco</span>
+                        <span class="eff good">+$150</span>
+                    </div>
+                    <div class="info">8M tons plastic in ocean/yr</div>
+                </button>
+                <button class="build-card" id="btn-recycle" onclick="build('recycle')">
+                    <div class="b-icon">♻️</div>
+                    <h4>Recycle</h4>
+                    <div class="cost">$1,200</div>
+                    <div class="effects">
+                        <span class="eff good">+8 eco</span>
+                        <span class="eff good">+$200</span>
+                    </div>
+                    <div class="info">Recycling 1 ton = 1.5 tons CO₂</div>
+                </button>
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="nextYear()">⏭️ NEXT YEAR</button>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="achievements" id="achievements"></div>
+
+    <!-- EVENT POPUP -->
+    <div class="event-overlay" id="eventOverlay">
+        <div class="event-card" id="eventCard">
+            <div class="e-icon" id="eventIcon">🔥</div>
+            <h2 id="eventTitle">Wildfire!</h2>
+            <p class="e-desc" id="eventDesc">A wildfire destroyed forests.</p>
+            <div class="event-fact" id="eventFactBox">
+                <div class="ef-label">🌍 REAL WORLD FACT</div>
+                <p id="eventFact">Wildfires have increased 4x since 1970 due to climate change.</p>
+            </div>
+            <div class="event-effects" id="eventEffects"></div>
+            <button onclick="closeEvent()">CONTINUE</button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="t-icon">✅</span>
+        <span id="toastText">Built!</span>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-box" id="modalBox">
+            <h2 id="modalTitle" class="neon">🎉 VICTORY!</h2>
+            <div class="final-score neon-gold" id="modalScore">0</div>
+            <p id="modalMsg">You saved the planet!</p>
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="ms-icon">🌿</div>
+                    <div class="ms-val" id="finalEco">0</div>
+                    <div class="ms-label">Final Eco</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="ms-icon">🏠</div>
+                    <div class="ms-val" id="finalBuildings">0</div>
+                    <div class="ms-label">Buildings</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="ms-icon">🏆</div>
+                    <div class="ms-val" id="finalAchievements">0</div>
+                    <div class="ms-label">Achievements</div>
+                </div>
+            </div>
+            <button onclick="restart()">🔄 PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 8 + 's';
+                p.style.animationDuration = (6 + Math.random() * 4) + 's';
+                const colors = ['#00ff88', '#00d4ff', '#ffd700', '#a855f7'];
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // ===== FACTS & TIPS =====
+        const INTRO_FACTS = [
+            "Earth's temperature has risen 1.1°C since 1880. If we reach +2°C, extreme weather events will double.",
+            "The ocean absorbs 30% of CO₂ we produce, but this makes it more acidic and harms marine life.",
+            "We lose 4.7 million hectares of forest every year - that's 10 football fields per minute!",
+            "Renewable energy now provides 30% of global electricity. It was only 20% a decade ago!",
+            "Climate change could displace 1.2 billion people by 2050 according to scientists."
+        ];
+
+        const TIPS = [
+            { tip: "Build forests to absorb CO₂ - one tree absorbs 22kg of CO₂ per year!", trigger: () => true },
+            { tip: "Solar panels have dropped 89% in cost since 2010 - they're now the cheapest energy!", trigger: s => s.buildings.filter(b => b === 'solar').length === 0 },
+            { tip: "Combo bonus! Build 3+ green buildings in a row for extra rewards!", trigger: s => s.greenStreak >= 2 },
+            { tip: "Watch your eco score - below 30 increases disaster chance significantly!", trigger: s => s.eco < 40 },
+            { tip: "Recycling one aluminum can saves enough energy to run a TV for 3 hours!", trigger: () => true },
+            { tip: "Oceans produce 50% of Earth's oxygen. Protect them!", trigger: s => s.buildings.filter(b => b === 'ocean').length === 0 },
+            { tip: "Wind turbines can spin for 20+ years, generating clean power the whole time!", trigger: () => true },
+            { tip: "High reputation unlocks special grants and tourism bonuses!", trigger: s => s.rep > 60 },
+            { tip: "Factories pollute but fund green projects. Balance is key!", trigger: s => s.money < 2000 }
+        ];
+
+        const ECO_FACTS = [
+            "Current global temperature: +1.1°C above pre-industrial levels",
+            "CO₂ levels are at 420 ppm - highest in 800,000 years!",
+            "Arctic sea ice has declined 13% per decade since 1979",
+            "Sea levels are rising 3.7mm per year - double the 20th century rate",
+            "2023 was the hottest year on record in human history",
+            "Extreme weather events cost $313 billion globally in 2022 alone"
+        ];
+
+        // ===== STATE =====
+        let state = {
+            year: 2025,
+            money: 5000,
+            eco: 50,
+            rep: 50,
+            tiles: new Array(15).fill(null),
+            buildings: [],
+            achievements: [],
+            greenStreak: 0,
+            lastBuildGreen: false
+        };
+
+        let tutStep = 1;
+
+        // ===== BUILDINGS =====
+        const BUILDINGS = {
+            factory: { icon: '🏭', cost: 1000, income: 500, eco: -15, rep: -5, green: false },
+            solar:   { icon: '☀️', cost: 2000, income: 100, eco: 12, rep: 5, green: true },
+            wind:    { icon: '💨', cost: 1800, income: 80,  eco: 10, rep: 8, green: true },
+            forest:  { icon: '🌲', cost: 1500, income: 30,  eco: 20, rep: 3, green: true },
+            ocean:   { icon: '🌊', cost: 2200, income: 150, eco: 15, rep: 5, green: true },
+            recycle: { icon: '♻️', cost: 1200, income: 200, eco: 8, rep: 4, green: true }
+        };
+
+        // ===== EVENTS =====
+        const EVENTS = [
+            { icon: '🔥', title: 'WILDFIRE!', type: 'disaster',
+              desc: 'Extreme heat and drought sparked massive wildfires.',
+              fact: 'Wildfire seasons are now 78 days longer than in 1970. Climate change has doubled the area burned annually.',
+              cond: s => s.eco < 40, effects: { money: -2000, eco: -12 } },
+            { icon: '🌊', title: 'MASSIVE FLOOD!', type: 'disaster',
+              desc: 'Rising sea levels caused catastrophic coastal flooding.',
+              fact: 'Flooding affects 2 billion people worldwide. By 2050, 800 million people in 570 cities could be at risk.',
+              cond: s => s.eco < 35, effects: { money: -2500, eco: -8 } },
+            { icon: '🌪️', title: 'HURRICANE!', type: 'disaster',
+              desc: 'A Category 5 hurricane devastated the coastline.',
+              fact: 'Hurricane intensity has increased 25% since 1979. Warmer oceans provide more energy for storms.',
+              cond: s => s.eco < 30, effects: { money: -3000, rep: -10 } },
+            { icon: '🏜️', title: 'DROUGHT!', type: 'disaster',
+              desc: 'Severe water shortage affecting all operations.',
+              fact: 'By 2025, 1.8 billion people will live in areas with absolute water scarcity.',
+              cond: s => s.eco < 45, effects: { money: -1500, eco: -10 } },
+            { icon: '🦠', title: 'AIR POLLUTION CRISIS!', type: 'disaster',
+              desc: 'Toxic smog caused a health emergency.',
+              fact: 'Air pollution kills 7 million people annually. 99% of the world breathes air exceeding WHO limits.',
+              cond: s => s.buildings.filter(b => b === 'factory').length >= 3, effects: { money: -2000, rep: -8 } },
+            
+            { icon: '📈', title: 'INFLATION!', type: 'warning',
+              desc: 'Economic instability caused prices to surge.',
+              fact: 'Climate disasters cost the global economy $2.8 trillion in the last decade.',
+              cond: s => s.year > 2030, effects: { money: -1500 } },
+            { icon: '🕵️', title: 'CORRUPTION!', type: 'warning',
+              desc: 'Officials embezzled environmental funds.',
+              fact: 'An estimated $5-10 billion in climate finance is lost to corruption each year.',
+              cond: s => s.money > 10000, effects: { money: -3000, rep: -15 } },
+            { icon: '📉', title: 'RECESSION!', type: 'warning',
+              desc: 'Global economic downturn hit your city.',
+              fact: 'Climate change could shrink global GDP by 23% by 2100 if unchecked.',
+              cond: s => s.year > 2035, effects: { money: -2000 } },
+
+            { icon: '💵', title: 'GREEN GRANT!', type: 'good',
+              desc: 'Government rewarded your environmental leadership!',
+              fact: 'Global investment in clean energy reached $1.7 trillion in 2023 - a new record!',
+              cond: s => s.eco > 60, effects: { money: 3000, rep: 10 } },
+            { icon: '🎉', title: 'ECO TOURISM BOOM!', type: 'good',
+              desc: 'Tourists are flocking to your sustainable city!',
+              fact: 'Eco-tourism is growing 3x faster than traditional tourism and worth $181 billion annually.',
+              cond: s => s.eco > 65 && s.rep > 60, effects: { money: 2500 } },
+            { icon: '🦋', title: 'WILDLIFE RETURNS!', type: 'good',
+              desc: 'Endangered species are thriving in your forests!',
+              fact: 'Reforestation can bring back 80-90% of original biodiversity within 20-40 years.',
+              cond: s => s.buildings.filter(b => b === 'forest').length >= 2, effects: { eco: 15, rep: 10 } },
+            { icon: '🏆', title: 'GLOBAL AWARD!', type: 'good',
+              desc: 'Your city won the Global Green City Award!',
+              fact: 'Cities like Copenhagen aim to be carbon-neutral by 2025. Your city could be next!',
+              cond: s => s.rep > 75, effects: { money: 4000, rep: 15 } },
+            { icon: '🔬', title: 'TECH BREAKTHROUGH!', type: 'good',
+              desc: 'Scientists improved renewable energy efficiency!',
+              fact: 'Solar panel efficiency has improved from 6% in 1960 to over 47% in lab conditions today!',
+              cond: s => s.buildings.filter(b => ['solar', 'wind'].includes(b)).length >= 3, effects: { eco: 12, money: 1500 } },
+            { icon: '🐋', title: 'OCEAN RECOVERY!', type: 'good',
+              desc: 'Marine ecosystems are recovering beautifully!',
+              fact: 'The ozone hole is healing! It proves that global environmental action works.',
+              cond: s => s.buildings.filter(b => b === 'ocean').length >= 2, effects: { eco: 18, money: 1000 } }
+        ];
+
+        // ===== ACHIEVEMENTS =====
+        const ACHIEVEMENTS = [
+            { id: 'first_build', icon: '🏗️', title: 'First Steps', desc: 'Built your first structure', check: s => s.buildings.length >= 1 },
+            { id: 'eco_warrior', icon: '🌿', title: 'Eco Warrior', desc: 'Reached 80 eco score', check: s => s.eco >= 80 },
+            { id: 'rich', icon: '💰', title: 'Green Millionaire', desc: 'Saved $15,000', check: s => s.money >= 15000 },
+            { id: 'forest_lover', icon: '🌲', title: 'Forest Guardian', desc: 'Planted 3 forests', check: s => s.buildings.filter(b => b === 'forest').length >= 3 },
+            { id: 'famous', icon: '⭐', title: 'World Famous', desc: 'Reached 90 reputation', check: s => s.rep >= 90 },
+            { id: 'survivor', icon: '📅', title: 'Decade Survivor', desc: 'Survived 10 years', check: s => s.year >= 2035 },
+            { id: 'clean_energy', icon: '⚡', title: 'Clean Energy Master', desc: 'Built 4 renewables', check: s => s.buildings.filter(b => ['solar', 'wind'].includes(b)).length >= 4 },
+            { id: 'combo_king', icon: '🔥', title: 'Combo King', desc: 'Got a 5x green streak', check: s => s.greenStreak >= 5 },
+            { id: 'ocean_hero', icon: '🐋', title: 'Ocean Hero', desc: 'Built 3 ocean cleanups', check: s => s.buildings.filter(b => b === 'ocean').length >= 3 },
+            { id: 'perfect_balance', icon: '⚖️', title: 'Perfect Balance', desc: 'All stats above 70', check: s => s.eco >= 70 && s.rep >= 70 && s.money >= 7000 }
+        ];
+
+        const WEATHER = [
+            { icon: '☀️', text: 'Sunny' },
+            { icon: '⛅', text: 'Cloudy' },
+            { icon: '🌧️', text: 'Rainy' },
+            { icon: '🌈', text: 'Rainbow' },
+            { icon: '🌤️', text: 'Clear' }
+        ];
+
+        // ===== INIT =====
+        document.getElementById('introFact').textContent = INTRO_FACTS[Math.floor(Math.random() * INTRO_FACTS.length)];
+
+        // ===== TUTORIAL =====
+        function showTutorial() {
+            document.getElementById('intro').classList.add('hide');
+            document.getElementById('game').classList.remove('show');
+            document.getElementById('tutorial').classList.add('show');
+            tutStep = 1;
+            updateTutorial();
+        }
+
+        function nextTutStep() {
+            tutStep++;
+            if (tutStep > 3) startGame();
+            else updateTutorial();
+        }
+
+        function updateTutorial() {
+            document.querySelectorAll('.tut-step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.tut-step[data-step="${tutStep}"]`).classList.add('active');
+            document.querySelectorAll('.pdot').forEach(d => d.classList.remove('active'));
+            document.querySelector(`.pdot[data-dot="${tutStep}"]`).classList.add('active');
+            document.getElementById('nextBtn').textContent = tutStep === 3 ? "LET'S GO! 🚀" : 'NEXT →';
+        }
+
+        // ===== GAME =====
+        function startGame() {
+            document.getElementById('intro').classList.add('hide');
+            document.getElementById('tutorial').classList.remove('show');
+            document.getElementById('game').classList.add('show');
+            renderGrid();
+            updateUI();
+            updateWeather();
+            showRandomTip();
+        }
+
+        function restart() {
+            state = {
+                year: 2025,
+                money: 5000,
+                eco: 50,
+                rep: 50,
+                tiles: new Array(15).fill(null),
+                buildings: [],
+                achievements: [],
+                greenStreak: 0,
+                lastBuildGreen: false
+            };
+            document.getElementById('modal').classList.remove('show');
+            document.getElementById('comboBanner').classList.remove('show');
+            renderGrid();
+            updateUI();
+            updateWeather();
+            showRandomTip();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            state.tiles.forEach((tile, i) => {
+                const div = document.createElement('div');
+                div.className = tile ? `tile built ${tile}` : 'tile';
+                div.innerHTML = tile ? BUILDINGS[tile].icon : '+';
+                if (!tile) div.style.cssText = 'color: rgba(0,0,0,0.3); font-size: 1.5rem;';
+                grid.appendChild(div);
+            });
+        }
+
+        function updateUI() {
+            document.getElementById('year').textContent = state.year;
+            document.getElementById('money').textContent = state.money.toLocaleString();
+            document.getElementById('eco').textContent = Math.round(state.eco);
+            document.getElementById('ecoBar2').textContent = Math.round(state.eco);
+            document.getElementById('rep').textContent = Math.round(state.rep);
+            document.getElementById('buildings').textContent = state.buildings.length;
+            document.getElementById('slots').textContent = 15 - state.buildings.length;
+            document.getElementById('ecoFill').style.width = state.eco + '%';
+
+            // Streak
+            const streakPill = document.getElementById('streakPill');
+            if (state.greenStreak >= 2) {
+                streakPill.style.display = 'flex';
+                document.getElementById('streak').textContent = state.greenStreak;
+            } else {
+                streakPill.style.display = 'none';
+            }
+
+            // Eco fact
+            document.getElementById('ecoFact').textContent = ECO_FACTS[Math.floor(Math.random() * ECO_FACTS.length)];
+
+            // Danger
+            const ecoBox = document.getElementById('ecoBox');
+            ecoBox.classList.toggle('danger', state.eco < 25);
+
+            // City background
+            const cityBg = document.getElementById('cityBg');
+            cityBg.classList.remove('polluted', 'clean');
+            if (state.eco < 30) cityBg.classList.add('polluted');
+            else if (state.eco > 70) cityBg.classList.add('clean');
+
+            // Buttons
+            Object.keys(BUILDINGS).forEach(key => {
+                const btn = document.getElementById(`btn-${key}`);
+                btn.disabled = state.money < BUILDINGS[key].cost || !state.tiles.includes(null);
+            });
+
+            checkAchievements();
+        }
+
+        function updateWeather() {
+            const w = WEATHER[Math.floor(Math.random() * WEATHER.length)];
+            document.getElementById('weatherIcon').textContent = w.icon;
+            document.getElementById('weatherText').textContent = w.text;
+        }
+
+        function showRandomTip() {
+            const applicable = TIPS.filter(t => t.trigger(state));
+            const tip = applicable[Math.floor(Math.random() * applicable.length)];
+            document.getElementById('tipText').textContent = tip.tip;
+        }
+
+        function build(type) {
+            const b = BUILDINGS[type];
+            if (state.money < b.cost || !state.tiles.includes(null)) return;
+
+            const idx = state.tiles.findIndex(t => t === null);
+            state.money -= b.cost;
+            state.tiles[idx] = type;
+            state.buildings.push(type);
+
+            state.eco = clamp(state.eco + (b.eco || 0));
+            state.rep = clamp(state.rep + (b.rep || 0));
+
+            // Combo system
+            if (b.green) {
+                state.greenStreak++;
+                if (state.greenStreak >= 3) {
+                    const bonus = state.greenStreak * 150;
+                    state.money += bonus;
+                    showCombo(`Green Streak x${state.greenStreak} - Extra +$${bonus}!`);
+                }
+            } else {
+                state.greenStreak = 0;
+                document.getElementById('comboBanner').classList.remove('show');
+            }
+
+            toast(`Built ${b.icon} ${type.toUpperCase()}!`, '🏗️');
+            renderGrid();
+            updateUI();
+        }
+
+        function showCombo(text) {
+            document.getElementById('comboText').textContent = text;
+            document.getElementById('comboBanner').classList.add('show');
+        }
+
+        function nextYear() {
+            state.year++;
+
+            // Income
+            let income = 400;
+            state.buildings.forEach(b => income += BUILDINGS[b].income);
+            
+            // Reputation bonus
+            if (state.rep > 70) income += 200;
+            
+            state.money += income;
+
+            // Eco decay
+            state.eco = clamp(state.eco - 4);
+            state.rep = clamp(state.rep - 1);
+
+            // Random event (40%)
+            if (Math.random() < 0.4) {
+                const shuffled = [...EVENTS].sort(() => Math.random() - 0.5);
+                for (const event of shuffled) {
+                    if (event.cond(state) && Math.random() < 0.5) {
+                        triggerEvent(event);
+                        break;
+                    }
+                }
+            }
+
+            updateWeather();
+            showRandomTip();
+            toast(`Year ${state.year}: +$${income.toLocaleString()}`, '📅');
+            updateUI();
+            checkGameOver();
+        }
+
+        function triggerEvent(event) {
+            if (event.effects.money) state.money += event.effects.money;
+            if (event.effects.eco) state.eco = clamp(state.eco + event.effects.eco);
+            if (event.effects.rep) state.rep = clamp(state.rep + event.effects.rep);
+
+            const overlay = document.getElementById('eventOverlay');
+            const card = document.getElementById('eventCard');
+
+            document.getElementById('eventIcon').textContent = event.icon;
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('eventDesc').textContent = event.desc;
+            document.getElementById('eventFact').textContent = event.fact;
+            card.className = `event-card ${event.type}`;
+
+            const effectsDiv = document.getElementById('eventEffects');
+            effectsDiv.innerHTML = '';
+            const icons = { money: '💰', eco: '🌿', rep: '⭐' };
+            Object.entries(event.effects).forEach(([key, val]) => {
+                const pill = document.createElement('span');
+                pill.className = `e-pill ${val > 0 ? 'good' : 'bad'}`;
+                pill.textContent = `${icons[key]} ${val > 0 ? '+' : ''}${val}`;
+                effectsDiv.appendChild(pill);
+            });
+
+            overlay.classList.add('show');
+        }
+
+        function closeEvent() {
+            document.getElementById('eventOverlay').classList.remove('show');
+            updateUI();
+        }
+
+        function checkAchievements() {
+            ACHIEVEMENTS.forEach(a => {
+                if (!state.achievements.includes(a.id) && a.check(state)) {
+                    state.achievements.push(a.id);
+                    showAchievement(a);
+                }
+            });
+        }
+
+        function showAchievement(a) {
+            const container = document.getElementById('achievements');
+            const div = document.createElement('div');
+            div.className = 'achievement';
+            div.innerHTML = `
+                <div class="a-icon">${a.icon}</div>
+                <div>
+                    <h4>🏆 ${a.title}</h4>
+                    <p>${a.desc}</p>
+                </div>
+            `;
+            container.appendChild(div);
+            setTimeout(() => div.remove(), 5000);
+        }
+
+        function clamp(v) { return Math.max(0, Math.min(100, v)); }
+
+        function toast(msg, icon = '✅') {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.querySelector('.t-icon').textContent = icon;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function checkGameOver() {
+            if (state.eco <= 0) {
+                endGame(false, 'The planet collapsed from environmental destruction!');
+                return;
+            }
+            if (state.money < -3000) {
+                endGame(false, 'Your city went bankrupt!');
+                return;
+            }
+            if (state.year >= 2050 && state.eco > 30) {
+                const score = Math.round(state.eco * 20 + state.rep * 15 + state.money / 50 + state.buildings.length * 100 + state.achievements.length * 200);
+                endGame(true, 'You successfully saved the planet for future generations!', score);
+            }
+        }
+
+        function endGame(win, msg, score = 0) {
+            const box = document.getElementById('modalBox');
+            const title = document.getElementById('modalTitle');
+            const scoreEl = document.getElementById('modalScore');
+
+            document.getElementById('finalEco').textContent = Math.round(state.eco);
+            document.getElementById('finalBuildings').textContent = state.buildings.length;
+            document.getElementById('finalAchievements').textContent = state.achievements.length;
+
+            if (win) {
+                box.classList.remove('lose');
+                title.textContent = '🎉 VICTORY!';
+                title.className = 'neon';
+                scoreEl.className = 'final-score neon-gold';
+                scoreEl.textContent = score;
+            } else {
+                box.classList.add('lose');
+                title.textContent = '💀 GAME OVER';
+                title.className = 'neon-red';
+                scoreEl.className = 'final-score neon-red';
+                scoreEl.textContent = state.year - 2025;
+            }
+
+            document.getElementById('modalMsg').textContent = msg;
+            document.getElementById('modal').classList.add('show');
+        }
+    </script>
+</body>
+</html>
